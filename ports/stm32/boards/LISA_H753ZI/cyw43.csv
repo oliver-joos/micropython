@@ -1,0 +1,8 @@
+# cyw43.csv - CYW43 firmware paths per chip revision
+# revision is a hex digit (upper-case) or * for wildcard
+# first line with matching rev digit is used
+
+rev;wifi;clm;nvram;bt
+0;w43439A0_7_95_49_00.bin;w43439A0_7_95_49_00_clm.bin;wifi_nvram_43439.bin;cyw43_btfw_43439.bin
+1;wifi_fw.bin;clm.bin;nvram.bin;bt_fw.bin
+*;w43439_sdio_1yn_7_95_59.bin;w43439_sdio_1yn_7_95_59_clm.bin;wifi_nvram_1yn.bin;cyw43_btfw_1yn.bin
