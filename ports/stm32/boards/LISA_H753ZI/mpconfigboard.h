@@ -2,9 +2,26 @@
 #define MICROPY_HW_MCU_NAME         "STM32H753"
 #define MICROPY_HW_FLASH_FS_LABEL   MICROPY_HW_BOARD_NAME   // max. 11 chars!
 
+#define CYW43_FIRMWARE_LOADER       (1)
+#define CYW43_FIRMWARE_INCLUDED     (0)
+
 #if 0
-#define CYW43_CHIPSET_FIRMWARE_INCLUDE_FILE "lib/cyw43-driver/firmware/w43439A0_7_95_49_00_combined.h"
-#define CYW43_WIFI_NVRAM_INCLUDE_FILE   "lib/cyw43-driver/firmware/wifi_nvram_43439.h"
+// Murata 1DX, version 7.45.98.50 (default of ports/stm32, works only on 1DX chipset)
+#define CYW43_CHIPSET_FIRMWARE_INCLUDE_FILE     "lib/cyw43-driver/firmware/w4343WA1_7_45_98_50_combined.h"
+#define CYW43_WIFI_NVRAM_INCLUDE_FILE           "lib/cyw43-driver/firmware/wifi_nvram_1dx.h"
+#define CYW43_BT_FIRMWARE_INCLUDE_FILE          "lib/cyw43-driver/firmware/cyw43_btfw_4343A1.h"
+
+#elif 0
+// Murata 1DX, version 7.95.49 (default of cyw43-driver, works on 1DX and 1YN chipsets)
+#define CYW43_CHIPSET_FIRMWARE_INCLUDE_FILE     "lib/cyw43-driver/firmware/w43439A0_7_95_49_00_combined.h"
+#define CYW43_WIFI_NVRAM_INCLUDE_FILE           "lib/cyw43-driver/firmware/wifi_nvram_43439.h"
+#define CYW43_BT_FIRMWARE_INCLUDE_FILE          "lib/cyw43-driver/firmware/cyw43_btfw_43439.h"
+
+#elif 0
+// Murata 1YN, version 7.95.59 (works only on 1YN chipset)
+#define CYW43_CHIPSET_FIRMWARE_INCLUDE_FILE     "lib/cyw43-driver/firmware/w43439_sdio_1yn_7_95_59_combined.h"
+#define CYW43_WIFI_NVRAM_INCLUDE_FILE           "lib/cyw43-driver/firmware/wifi_nvram_1yn.h"
+#define CYW43_BT_FIRMWARE_INCLUDE_FILE          "lib/cyw43-driver/firmware/cyw43_btfw_1yn.h"
 #endif
 
 // MicroPython features
