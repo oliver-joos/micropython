@@ -19,9 +19,11 @@
 
 #ifdef CYW43_VERBOSE_DEBUG
 #if CYW43_VERBOSE_DEBUG
-#define CYW43_DEBUG(...) printf(__VA_ARGS__)
-#define CYW43_VDEBUG(...) printf(__VA_ARGS__)
+#define CYW43_VDEBUG(...)               mp_printf(MP_PYTHON_PRINTER, "TRACE  " __VA_ARGS__)
 #endif
+#define CYW43_DEBUG(...)                mp_printf(MP_PYTHON_PRINTER, "DEBUG  " __VA_ARGS__)
+#define CYW43_INFO(...)                 mp_printf(MP_PYTHON_PRINTER, "INFO   " __VA_ARGS__)
+#define CYW43_WARN(...)                 mp_printf(MP_PYTHON_PRINTER, "WARN   " __VA_ARGS__)
 #endif
 
 // LwIP config
