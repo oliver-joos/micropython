@@ -33,9 +33,10 @@ MICROPY_PY_NETWORK_CYW43 = $(MICROPY_PY_LWIP)
 # CYW43 configuration
 CFLAGS += -DCYW43_CONFIG_FILE='<cyw43_configport_lisa.h>'
 
-# CYW43 debug mode
-# CFLAGS += -DCYW43_VERBOSE_DEBUG=1
-# $(BUILD)/lib/cyw43-driver/src/cyw43_ll.o: CFLAGS += -Wno-error=format=
+# CYW43 debug mode: unset=muted, 0=normal, 1=verbose
+ifdef CYW43_VERBOSE_DEBUG
+CFLAGS += -DCYW43_VERBOSE_DEBUG=$(CYW43_VERBOSE_DEBUG)
+endif
 
 # VFS support
 MICROPY_VFS_LFS2 = 1
